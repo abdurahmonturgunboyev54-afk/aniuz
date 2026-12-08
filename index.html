@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANIUZ — Zamonaviy Anime Platformasi | 200+ Mashhur Anime</title>
+  <meta
+    name="description"
+    content="ANIUZ — anime muxlislari uchun yaratilgan zamonaviy platforma. 200 ta mashhur anime, TOP 10 reyting, 20 ta janr filtri, qidiruv va shaxsiy profil."
+  />
+  <meta
+    name="keywords"
+    content="ANIUZ, anime uzbek tilida, anime katalog, TOP 10 anime, Attack on Titan, Naruto, One Piece, Demon Slayer, Solo Leveling"
+  />
+  <meta name="theme-color" content="#09090F" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#09090F] text-slate-100 antialiased selection:bg-violet-500/30 selection:text-violet-200">
+  <!-- Sahifa yuklanish (Preloader) animatsiyasi -->
+  <div id="pageLoader" class="page-loader" aria-hidden="true">
+    <div class="loader-core">
+      <div class="loader-ring"></div>
+      <span class="loader-text">ANIUZ</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar (3 qismdan iborat) -->
+  <header id="navbar" class="sticky top-0 z-40 border-b border-white/10 bg-[#09090F]/80 backdrop-blur-xl transition-all duration-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <!-- 1. Chap taraf: Anime uslubidagi ANIUZ logotipi va sayt nomi -->
+      <button
+        type="button"
+        id="brandLogoBtn"
+        class="group flex shrink-0 items-center gap-2.5 text-left focus:outline-none"
+        aria-label="ANIUZ bosh sahifaga qaytish"
+      >
+        <div class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-cyan-500 p-[1px] shadow-lg shadow-violet-600/25 transition-transform duration-300 group-hover:scale-105">
+          <div class="flex h-full w-full items-center justify-center rounded-[11px] bg-[#0d0d17]">
+            <svg class="h-6 w-6 text-cyan-400" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 4L28 25H22.2L16 13.8L9.8 25H4L16 4Z" fill="url(#aniuzGrad)" />
+              <circle cx="16" cy="21" r="2.6" fill="#22d3ee" />
+              <path d="M7 11.5C10.5 8.5 21.5 8.5 25 11.5" stroke="#a855f7" stroke-width="1.8" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="aniuzGrad" x1="4" y1="4" x2="28" y2="25" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#c084fc" />
+                  <stop offset="0.55" stop-color="#6366f1" />
+                  <stop offset="1" stop-color="#22d3ee" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-['Space_Grotesk'] text-xl font-bold tracking-wider text-white">
+              ANI<span class="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">UZ</span>
+            </span>
+            <span class="hidden rounded-full border border-cyan-400/30 bg-cyan-500/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-cyan-300 sm:inline-block">
+              HD
+            </span>
+          </div>
+          <p class="hidden text-[11px] text-slate-400 lg:block">Anime Olami • 200+ Asar</p>
+        </div>
+      </button>
+
+      <!-- 2. O'rta qism: Katta qidiruv paneli -->
+      <div class="relative mx-2 flex-1 max-w-xl">
+        <div class="group relative flex items-center">
+          <svg
+            class="pointer-events-none absolute left-3.5 h-4 w-4 text-slate-400 transition-colors group-focus-within:text-cyan-400"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="navbarSearchInput"
+            type="text"
+            autocomplete="off"
+            placeholder="Anime nomi, janri yoki yili bo‘yicha qidiring..."
+            class="w-full rounded-xl border border-white/10 bg-[#151520]/90 py-2.5 pl-10 pr-16 text-sm text-white placeholder-slate-400 outline-none transition-all focus:border-violet-500/70 focus:bg-[#181826] focus:ring-2 focus:ring-violet-500/25"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            class="hidden absolute right-2.5 rounded-md px-2 py-1 text-xs font-medium text-slate-400 hover:bg-white/10 hover:text-white"
+          >
+            Tozalash
+          </button>
+        </div>
+
+        <!-- Jonli qidiruv natijalari dropdown -->
+        <div
+          id="liveSearchDropdown"
+          class="hidden absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-96 overflow-y-auto rounded-2xl border border-white/15 bg-[#151520]/95 p-2 shadow-2xl shadow-black/70 backdrop-blur-xl"
+        ></div>
+      </div>
+
+      <!-- 3. O'ng taraf: Kirish, Ro'yxatdan o'tish, Profil ikonasi va Mobil menyu -->
+      <div class="flex shrink-0 items-center gap-2">
+        <nav class="hidden items-center gap-1 mr-1 md:flex">
+          <button
+            type="button"
+            data-nav="home"
+            class="nav-link-btn rounded-lg px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10"
+          >
+            Bosh sahifa
+          </button>
+          <button
+            type="button"
+            data-nav="catalog"
+            class="nav-link-btn rounded-lg px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
+          >
+            Barcha animelar
+          </button>
+        </nav>
+
+        <!-- Kirilmagan foydalanuvchi tugmalari -->
+        <div id="guestAuthActions" class="hidden items-center gap-2 sm:flex">
+          <button
+            type="button"
+            id="openLoginBtn"
+            class="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/50 hover:bg-white/10 hover:text-white"
+          >
+            Kirish
+          </button>
+          <button
+            type="button"
+            id="openRegisterBtn"
+            class="rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:brightness-110"
+          >
+            Ro‘yxatdan o‘tish
+          </button>
+        </div>
+
+        <!-- Tizimga kirgan foydalanuvchi profil tugmasi -->
+        <button
+          type="button"
+          id="profileNavBtn"
+          class="hidden items-center gap-2 rounded-xl border border-violet-500/40 bg-violet-500/10 px-2.5 py-1.5 text-left transition hover:bg-violet-500/20"
+          aria-label="Foydalanuvchi profili"
+        >
+          <span
+            id="navUserAvatar"
+            class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-cyan-400 text-xs font-bold text-slate-950"
+          >
+            U
+          </span>
+          <span id="navUserName" class="hidden max-w-[110px] truncate text-xs font-semibold text-white sm:inline">
+            Foydalanuvchi
+          </span>
+        </button>
+
+        <!-- Mobil menyu tugmasi -->
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#151520] text-slate-200 transition hover:bg-white/10 md:hidden"
+          aria-label="Menyuni ochish"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobil menyu paneli -->
+    <div id="mobileDrawer" class="hidden border-t border-white/10 bg-[#151520]/95 px-4 py-4 backdrop-blur-xl md:hidden">
+      <div class="flex flex-col gap-2">
+        <button type="button" data-nav="home" class="mobile-nav-item rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-white hover:bg-white/10">
+          🏠 Bosh sahifa
+        </button>
+        <button type="button" data-nav="catalog" class="mobile-nav-item rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white">
+          🎬 Barcha animelar (200 ta)
+        </button>
+        <button type="button" data-nav="profile" class="mobile-nav-item rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-cyan-300 hover:bg-white/10">
+          👤 Mening profilim
+        </button>
+        <div id="mobileGuestAuth" class="mt-2 flex gap-2 border-t border-white/10 pt-3">
+          <button type="button" id="mobileLoginBtn" class="flex-1 rounded-xl border border-white/15 bg-white/5 py-2.5 text-xs font-semibold text-white">
+            Kirish
+          </button>
+          <button type="button" id="mobileRegisterBtn" class="flex-1 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 py-2.5 text-xs font-semibold text-white">
+            Ro‘yxatdan o‘tish
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Asosiy dinamik sahifa konteyneri -->
+  <main id="appRoot" class="min-h-[75vh]"></main>
+
+  <!-- Footer — Sayt haqida & Admin boshqaruvidagi ijtimoiy tarmoq havolalari -->
+  <footer class="mt-20 border-t border-white/10 bg-[#151520]/85 backdrop-blur-xl">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <div class="mb-3 flex items-center gap-2.5">
+            <span class="font-['Space_Grotesk'] text-2xl font-bold tracking-wider text-white">
+              ANI<span class="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">UZ</span>
+            </span>
+            <span class="rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 text-xs font-medium text-violet-300">
+              2026 Platforma
+            </span>
+          </div>
+          <p class="max-w-xl text-sm leading-relaxed text-slate-300">
+            ANIUZ — anime muxlislari uchun yaratilgan zamonaviy platforma. Bu yerda siz mashhur animelar bilan tanishishingiz, sevimli janrlaringizni topishingiz va anime olamidagi yangiliklardan xabardor bo‘lishingiz mumkin.
+          </p>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="mb-3 text-xs font-bold uppercase tracking-widest text-slate-400">Bo‘limlar</h3>
+          <ul class="space-y-2 text-sm">
+            <li><button type="button" data-nav="home" class="text-slate-300 transition hover:text-cyan-400">Bosh sahifa</button></li>
+            <li><button type="button" data-nav="catalog" class="text-slate-300 transition hover:text-cyan-400">Barcha animelar (200)</button></li>
+            <li><button type="button" data-nav="profile" class="text-slate-300 transition hover:text-cyan-400">Foydalanuvchi profili</button></li>
+            <li><button type="button" data-nav="notfound" class="text-slate-400 transition hover:text-violet-400">404 Sahifani ko‘rish</button></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <div class="mb-3 flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400">Ijtimoiy tarmoqlar</h3>
+            <button
+              type="button"
+              id="toggleSocialEditBtn"
+              class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-cyan-300 transition hover:border-cyan-400/50 hover:bg-cyan-500/10"
+            >
+              Admin: Havolalar
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <a
+              id="footerTelegramChannel"
+              href="https://t.me/aniuz_official"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 rounded-xl border border-white/10 bg-[#09090F]/70 px-3.5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-300"
+            >
+              <svg class="h-5 w-5 shrink-0 text-cyan-400" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" />
+              </svg>
+              <span>Telegram kanal</span>
+            </a>
+
+            <a
+              id="footerInstagramLink"
+              href="https://instagram.com/aniuz_official"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 rounded-xl border border-white/10 bg-[#09090F]/70 px-3.5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-violet-400/50 hover:text-violet-300"
+            >
+              <svg class="h-5 w-5 shrink-0 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              <span>Instagram sahifasi</span>
+            </a>
+
+            <a
+              id="footerTelegramBot"
+              href="https://t.me/aniuz_robot"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 rounded-xl border border-white/10 bg-[#09090F]/70 px-3.5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-emerald-400/50 hover:text-emerald-300"
+            >
+              <svg class="h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="8" width="18" height="12" rx="3" />
+                <path d="M12 3v5" />
+                <circle cx="9" cy="14" r="1.2" fill="currentColor" />
+                <circle cx="15" cy="14" r="1.2" fill="currentColor" />
+              </svg>
+              <span>Telegram bot</span>
+            </a>
+          </div>
+
+          <!-- Admin havolalarni o'zgartirish paneli -->
+          <form id="socialAdminForm" class="mt-3 hidden space-y-2 rounded-xl border border-cyan-500/30 bg-[#09090F] p-3">
+            <p class="text-[11px] font-semibold text-cyan-300">Ijtimoiy havolalarni yangilash</p>
+            <input
+              id="inputTelegramChannel"
+              type="url"
+              required
+              placeholder="https://t.me/kanal"
+              class="w-full rounded-lg border border-white/10 bg-[#151520] px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-400"
+            />
+            <input
+              id="inputInstagramUrl"
+              type="url"
+              required
+              placeholder="https://instagram.com/sahifa"
+              class="w-full rounded-lg border border-white/10 bg-[#151520] px-2.5 py-1.5 text-xs text-white outline-none focus:border-violet-400"
+            />
+            <input
+              id="inputTelegramBot"
+              type="url"
+              required
+              placeholder="https://t.me/bot"
+              class="w-full rounded-lg border border-white/10 bg-[#151520] px-2.5 py-1.5 text-xs text-white outline-none focus:border-emerald-400"
+            />
+            <button
+              type="submit"
+              class="w-full rounded-lg bg-gradient-to-r from-violet-600 to-cyan-500 py-1.5 text-xs font-semibold text-white hover:brightness-110"
+            >
+              Saqlash
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
+        <p>© <span id="footerYear">2026</span> ANIUZ. Barcha huquqlar himoyalangan.</p>
+        <p>Dark Mode • Glassmorphism • 200+ Anime Ma'lumotlar Bazasi</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Kirish / Ro'yxatdan o'tish Modali -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-md">
+    <div class="relative w-full max-w-md rounded-2xl border border-white/15 bg-[#151520] p-6 shadow-2xl">
+      <button
+        type="button"
+        id="closeAuthModalBtn"
+        class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
+        aria-label="Oynani yopish"
+      >
+        ✕
+      </button>
+
+      <div class="mb-5 flex rounded-xl border border-white/10 bg-[#09090F] p-1">
+        <button
+          type="button"
+          id="tabLoginBtn"
+          class="flex-1 rounded-lg bg-violet-600 py-2 text-xs font-semibold text-white transition"
+        >
+          Kirish
+        </button>
+        <button
+          type="button"
+          id="tabRegisterBtn"
+          class="flex-1 rounded-lg py-2 text-xs font-semibold text-slate-400 transition hover:text-white"
+        >
+          Ro‘yxatdan o‘tish
+        </button>
+      </div>
+
+      <!-- Kirish formasi -->
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="mb-1.5 block text-xs font-medium text-slate-300">Email yoki Username</label>
+          <input
+            id="loginIdentifier"
+            type="text"
+            required
+            placeholder="masalan: anime_fan yoki fan@aniuz.uz"
+            class="w-full rounded-xl border border-white/10 bg-[#09090F] px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-400"
+          />
+        </div>
+        <div>
+          <label class="mb-1.5 block text-xs font-medium text-slate-300">Parol</label>
+          <div class="relative">
+            <input
+              id="loginPassword"
+              type="password"
+              required
+              placeholder="Parolingizni kiriting"
+              class="w-full rounded-xl border border-white/10 bg-[#09090F] px-3.5 py-2.5 pr-11 text-sm text-white outline-none focus:border-cyan-400"
+            />
+            <button
+              type="button"
+              data-toggle-pass="loginPassword"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white"
+            >
+              Ko‘rsat
+            </button>
+          </div>
+        </div>
+        <p id="loginFeedback" class="hidden rounded-lg px-3 py-2 text-xs"></p>
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:brightness-110"
+        >
+          Tizimga kirish
+        </button>
+      </form>
+
+      <!-- Ro'yxatdan o'tish formasi -->
+      <form id="registerForm" class="hidden space-y-3">
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-300">Ism</label>
+          <input
+            id="regName"
+            type="text"
+            required
+            placeholder="Ismingiz"
+            class="w-full rounded-xl border border-white/10 bg-[#09090F] px-3.5 py-2 text-sm text-white outline-none focus:border-violet-400"
+          />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-300">Username</label>
+          <input
+            id="regUsername"
+            type="text"
+            required
+            placeholder="masalan: otaku_uz"
+            class="w-full rounded-xl border border-white/10 bg-[#09090F] px-3.5 py-2 text-sm text-white outline-none focus:border-violet-400"
+          />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-300">Email</label>
+          <input
+            id="regEmail"
+            type="email"
+            required
+            placeholder="name@example.com"
+            class="w-full rounded-xl border border-white/10 bg-[#09090F] px-3.5 py-2 text-sm text-white outline-none focus:border-violet-400"
+          />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-300">Parol</label>
+          <div class="relative">
+            <input
+              id="regPassword"
+              type="password"
+              required
+              placeholder="Kamida 6 ta belgi"
+              class="w-full rounded-xl border border-white/10 bg-[#09090F] px-3.5 py-2 pr-11 text-sm text-white outline-none focus:border-violet-400"
+            />
+            <button
+              type="button"
+              data-toggle-pass="regPassword"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white"
+            >
+              Ko‘rsat
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-300">Parolni takrorlash</label>
+          <div class="relative">
+            <input
+              id="regPasswordConfirm"
+              type="password"
+              required
+              placeholder="Parolni qayta kiriting"
+              class="w-full rounded-xl border border-white/10 bg-[#09090F] px-3.5 py-2 pr-11 text-sm text-white outline-none focus:border-violet-400"
+            />
+            <button
+              type="button"
+              data-toggle-pass="regPasswordConfirm"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white"
+            >
+              Ko‘rsat
+            </button>
+          </div>
+        </div>
+        <p id="registerFeedback" class="hidden rounded-lg px-3 py-2 text-xs"></p>
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:brightness-110"
+        >
+          Ro‘yxatdan o‘tish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast xabarnoma -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            obsidian: "#09090F",
+            surface: "#151520"
+          }
+        }
+      }
+    };
+  </script>
+  <script src="index.js"></script>
+</body>
+</html>
